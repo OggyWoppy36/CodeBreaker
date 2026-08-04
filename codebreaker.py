@@ -1,8 +1,7 @@
-from concurrent.futures.interpreter import do_call
 import random
 
 CODE_LEN = 4
-
+DIGITS = range(1, 9)
 
 class Code:
     def __init__(self,code=None):
@@ -21,14 +20,14 @@ class Code:
         if not isinstance(code, list):
             return False
         for i in code:
-            if not isinstance(i, int) or i < 1 or i > 8:
+            if not isinstance(i, int) or i not in DIGITS:
                 return False
         return True
 
     def _gen_code(self,len):
         arr = []
         for i in range(len):
-            arr.append(random.randint(1,8))
+            arr.append(random.choice(list(DIGITS)))
         return arr
 
     def make_guess(self,guess):
@@ -76,7 +75,7 @@ def valid_guess(guess, can_help=True):
     if (len(guess) != CODE_LEN):
         return False
     for i in guess:
-        if i not in "12345678":
+        if (not i.isdigit() or int(i) not in DIGITS):
             return False
     return True
 
